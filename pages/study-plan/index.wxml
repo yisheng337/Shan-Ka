@@ -1,0 +1,78 @@
+<view class="plan-page">
+  <view wx:if="{{showLaunchToast}}" class="launch-toast-mask">
+    <view class="launch-toast-card">
+      <view class="launch-toast-icon-wrap">
+        <view class="launch-toast-icon-ring"></view>
+        <text class="launch-toast-icon">✓</text>
+      </view>
+      <text class="launch-toast-title">今日计划已开启</text>
+      <text class="launch-toast-subtitle">第一波怪兽已入场</text>
+    </view>
+  </view>
+
+  <view class="plan-body">
+    <view class="plan-shell">
+      <view class="hero-card">
+        <text class="hero-title">{{deckTitle}}</text>
+        <text class="hero-desc">{{deckDescription}}</text>
+
+        <view class="summary-ribbon hero-summary">
+          <view class="summary-ribbon-copy">
+            <text class="summary-ribbon-label">长期进度</text>
+            <text class="summary-ribbon-value">已净化 {{collectedCount}} / {{totalCount}}</text>
+          </view>
+          <text class="summary-ribbon-percent">{{progressPercent}}%</text>
+        </view>
+
+        <view class="progress-bar progress-bar-soft hero-progress">
+          <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+        </view>
+      </view>
+
+      <view wx:if="{{pageMode === 'manage'}}" class="panel-card status-card">
+        <text class="panel-title">今日状态</text>
+        <text class="panel-desc">今天这轮主线已经锁定，先把眼前的 10 词一波推进下去。</text>
+
+        <view class="status-surface">
+          <view class="status-chip">当前计划</view>
+          <text class="status-value">{{currentTarget}} 词</text>
+        </view>
+      </view>
+
+      <view class="panel-card target-card">
+        <text class="panel-title">{{targetTitle}}</text>
+        <text class="panel-desc">{{targetDesc}}</text>
+
+        <view class="target-surface">
+          <scroll-view class="option-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+            <view class="option-rail">
+              <block wx:for="{{planOptions}}" wx:key="value">
+                <view
+                  class="option-card {{planSize == item.value ? 'is-active' : ''}}"
+                  data-value="{{item.value}}"
+                  bindtap="handleOptionSelect"
+                >
+                  <view class="option-topline">
+                    <text class="option-label">明日目标</text>
+                    <text class="option-value">{{item.title}}</text>
+                  </view>
+                  <text class="option-desc">{{item.desc}}</text>
+                  <view class="option-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+                </view>
+              </block>
+            </view>
+          </scroll-view>
+
+          <view class="plan-info-note">
+            <text class="plan-info-text">当前版本固定按 10 词一波推进，因此目标档位为 10 / 20 / 30 / 40 / 50。</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="plan-footer">
+    <button wx:if="{{pageMode === 'manage'}}" class="footer-btn {{canExtraExplore ? '' : 'is-muted'}}" bindtap="handleExtraExplore">额外探索 (+10 词)</button>
+    <button wx:else class="footer-btn" bindtap="handleCreatePlan">开启今日计划</button>
+  </view>
+</view>

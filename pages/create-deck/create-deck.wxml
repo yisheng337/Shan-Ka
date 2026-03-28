@@ -1,0 +1,37 @@
+<scroll-view class="create-page" scroll-y="{{true}}">
+  <view class="hero-card">
+    <text class="hero-kicker">闪电制卡</text>
+    <text class="hero-title">手动创建私人题库</text>
+    <text class="hero-desc">第一版先支持手动建卡，你可以先快速验证自己的单词整理流程，后面再接 OCR。</text>
+  </view>
+
+  <view class="form-card">
+    <text class="section-title">题库信息</text>
+    <input class="field-input" placeholder="题库名称，例如：雅思口语补充词" data-field="deckTitle" value="{{deckTitle}}" bindinput="handleInput" />
+    <textarea class="field-textarea" placeholder="题库说明（可选）" data-field="deckDescription" value="{{deckDescription}}" bindinput="handleInput"></textarea>
+  </view>
+
+  <view class="form-card">
+    <text class="section-title">添加一张卡片</text>
+    <input class="field-input" placeholder="单词" data-field="word" value="{{word}}" bindinput="handleInput" />
+    <input class="field-input" placeholder="音标（可选）" data-field="phonetic" value="{{phonetic}}" bindinput="handleInput" />
+    <input class="field-input" placeholder="词性（可选）" data-field="type" value="{{type}}" bindinput="handleInput" />
+    <textarea class="field-textarea" placeholder="释义" data-field="meaning" value="{{meaning}}" bindinput="handleInput"></textarea>
+    <textarea class="field-textarea" placeholder="例句（可选）" data-field="example" value="{{example}}" bindinput="handleInput"></textarea>
+    <textarea class="field-textarea" placeholder="搭配（可选）" data-field="collocation" value="{{collocation}}" bindinput="handleInput"></textarea>
+    <textarea class="field-textarea" placeholder="助记（可选）" data-field="mnemonic" value="{{mnemonic}}" bindinput="handleInput"></textarea>
+    <button class="primary-btn secondary-btn" bindtap="addCard">加入当前题库</button>
+  </view>
+
+  <view class="form-card">
+    <text class="section-title">当前草稿</text>
+    <text class="draft-count">已加入 {{cards.length}} 张卡片</text>
+    <block wx:for="{{cards}}" wx:key="index">
+      <view class="draft-item">
+        <text class="draft-word">{{item.word}}</text>
+        <text class="draft-meaning">{{item.meaning}}</text>
+      </view>
+    </block>
+    <button class="primary-btn" bindtap="saveDeck">保存私人题库</button>
+  </view>
+</scroll-view>

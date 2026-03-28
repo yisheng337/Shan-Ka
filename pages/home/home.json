@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "题库",
+  "usingComponents": {
+    "bottom-nav": "/components/bottom-nav/index"
+  },
+  "disableScroll": true
+}

@@ -1,0 +1,29 @@
+<scroll-view class="doc-page" scroll-y="{{true}}">
+  <view class="doc-shell">
+    <view class="doc-hero">
+      <text class="doc-kicker">Privacy</text>
+      <text class="doc-title">隐私政策</text>
+      <text class="doc-meta">更新日期：2026 年 3 月 18 日</text>
+    </view>
+
+    <view class="doc-card">
+      <text class="doc-section-title">1. 我们会处理哪些数据</text>
+      <text class="doc-paragraph">当前版本会保存你选择的题库、学习计划、单词进度、复习记录和每日统计，用于恢复学习状态、展示图鉴和统计页。</text>
+
+      <text class="doc-section-title">2. 数据如何保存</text>
+      <text class="doc-paragraph">你的学习数据会保存在小程序本地缓存与 CloudBase 云开发环境中，用于在重新进入小程序时恢复进度。</text>
+
+      <text class="doc-section-title">3. 当前版本不会主动获取的信息</text>
+      <text class="doc-paragraph">当前版本不会主动向你索取手机号、地理位置、通讯录、微信昵称、微信头像等与学习流程无关的信息。</text>
+
+      <text class="doc-section-title">4. 数据使用目的</text>
+      <text class="doc-paragraph">这些数据仅用于词汇学习、复习推进、怪兽图鉴展示、统计分析和同步当前账号下的学习进度。</text>
+
+      <text class="doc-section-title">5. 数据更正与删除</text>
+      <text class="doc-paragraph">如需重置或删除当前学习数据，可由运营者协助处理。当前版本暂未提供站内客服入口，后续会继续补充。</text>
+
+      <text class="doc-section-title">6. 政策更新</text>
+      <text class="doc-paragraph">当产品功能或数据处理方式发生变化时，本页面会同步更新，以最新版本为准。</text>
+    </view>
+  </view>
+</scroll-view>

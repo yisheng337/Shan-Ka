@@ -1,0 +1,69 @@
+.doc-page {
+  height: 100vh;
+  background: linear-gradient(180deg, #f7f8fb 0%, #eef2f8 100%);
+}
+
+.doc-shell {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.doc-hero,
+.doc-card {
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(26, 34, 56, 0.06);
+  box-shadow: 0 16rpx 34rpx rgba(26, 34, 56, 0.06);
+}
+
+.doc-hero {
+  padding: 30rpx;
+}
+
+.doc-kicker {
+  display: block;
+  color: #2b2eff;
+  font-size: 18rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+}
+
+.doc-title {
+  display: block;
+  margin-top: 10rpx;
+  color: #1a2238;
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.doc-meta {
+  display: block;
+  margin-top: 12rpx;
+  color: #7b8aa2;
+  font-size: 22rpx;
+}
+
+.doc-card {
+  margin-top: 20rpx;
+  padding: 26rpx;
+}
+
+.doc-section-title {
+  display: block;
+  margin-top: 18rpx;
+  color: #1a2238;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.doc-section-title:first-child {
+  margin-top: 0;
+}
+
+.doc-paragraph {
+  display: block;
+  margin-top: 10rpx;
+  color: #5f6d86;
+  font-size: 24rpx;
+  line-height: 1.72;
+}

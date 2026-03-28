@@ -1,0 +1,117 @@
+<view class="decks-page">
+  <view class="custom-toast {{showCustomToast ? 'toast-show' : ''}}">
+    <text class="toast-text">{{customToastMessage}}</text>
+  </view>
+
+  <view class="decks-shell">
+    <view class="decks-top">
+      <view class="hero-card">
+        <text class="hero-kicker">英语题库中心</text>
+        <text class="hero-title">选择你的主线题库</text>
+        <text class="hero-desc">先确定主线题库，再进入学习与复习流程。后续这里也会继续承接私人题库入口。</text>
+      </view>
+    </view>
+
+    <view class="deck-browser-card">
+      <view class="deck-browser-head">
+        <view>
+          <text class="section-kicker">题库列表</text>
+          <text class="section-title">所有可选题库</text>
+        </view>
+        <text class="deck-browser-tip">上下滑动查看</text>
+      </view>
+
+      <scroll-view class="deck-browser-scroll" scroll-y="{{true}}" enhanced="{{true}}" bounces="{{false}}" show-scrollbar="{{false}}">
+        <view class="deck-browser-list">
+          <view class="deck-group">
+            <text class="deck-group-title">官方题库</text>
+
+            <block wx:for="{{officialDecks}}" wx:key="id">
+              <view
+                class="deck-card {{item.available ? 'is-open' : 'is-locked'}} {{activeDeckId === item.id ? 'is-active' : ''}}"
+                data-deck-id="{{item.id}}"
+                data-available="{{item.available}}"
+                bindtap="handleDeckEntry"
+              >
+                <view class="deck-top">
+                  <text class="deck-badge {{item.available ? 'badge-open' : 'badge-locked'}}">{{item.badge}}</text>
+                  <text class="deck-label">{{item.label}}</text>
+                </view>
+                <text class="deck-title">{{item.title}}</text>
+                <text class="deck-desc">{{item.description}}</text>
+                <view class="deck-bottom">
+                  <text class="deck-progress">已掌握 {{item.masteredCount}} / {{item.cardCount}}</text>
+                  <view class="deck-cta {{activeDeckId === item.id ? 'cta-active' : ''}}">
+                    <text class="deck-cta-label">{{!item.available ? '等待开放' : (activeDeckId === item.id ? '当前主线题库' : '设为当前题库')}}</text>
+                  </view>
+                </view>
+              </view>
+            </block>
+          </view>
+
+          <view wx:if="{{cloudDecks.length}}" class="deck-group">
+            <text class="deck-group-title">云端题库</text>
+
+            <block wx:for="{{cloudDecks}}" wx:key="id">
+              <view
+                class="deck-card {{item.available ? 'is-open' : 'is-locked'}} {{activeDeckId === item.id ? 'is-active' : ''}}"
+                data-deck-id="{{item.id}}"
+                data-available="{{item.available}}"
+                bindtap="handleDeckEntry"
+              >
+                <view class="deck-top">
+                  <text class="deck-badge {{item.available ? 'badge-open' : 'badge-locked'}}">{{item.badge}}</text>
+                  <text class="deck-label">{{item.label}}</text>
+                </view>
+                <text class="deck-title">{{item.title}}</text>
+                <text class="deck-desc">{{item.description}}</text>
+                <view class="deck-bottom">
+                  <text class="deck-progress">已掌握 {{item.masteredCount}} / {{item.cardCount}}</text>
+                  <view class="deck-cta {{activeDeckId === item.id ? 'cta-active' : ''}}">
+                    <text class="deck-cta-label">{{activeDeckId === item.id ? '当前主线题库' : '设为当前题库'}}</text>
+                  </view>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="lightning-dock">
+      <view class="lightning-dock-copy">
+        <text class="lightning-dock-kicker">闪电制卡</text>
+        <text class="lightning-dock-desc">这是后续版本的升级内容，未来会在这里开放私人题库创建。</text>
+
+        <view wx:if="{{customDecks.length}}" class="lightning-custom-summary">
+          <text class="lightning-summary-title">我的题库 {{customDecks.length}} 套</text>
+          <block wx:for="{{customDecksPreview}}" wx:key="id">
+            <view
+              class="lightning-custom-chip {{activeDeckId === item.id ? 'is-active' : ''}}"
+              data-deck-id="{{item.id}}"
+              data-available="{{true}}"
+              bindtap="handleDeckEntry"
+            >
+              <text class="lightning-custom-name">{{item.title}}</text>
+              <text class="lightning-custom-meta">{{item.cardCount}} 词</text>
+            </view>
+          </block>
+        </view>
+
+        <view wx:else class="lightning-empty-state">
+          <text class="lightning-empty-title">还没有私人题库</text>
+          <text class="lightning-empty-desc">后续可以从这里创建你自己的词卡题库。</text>
+        </view>
+      </view>
+      <view class="lightning-dock-side" bindtap="openCreateDeck" hover-class="lightning-dock-side-hover">
+        <view class="lightning-dock-state">
+          <view class="lightning-state-dot"></view>
+          <text class="lightning-state-label">后续开放</text>
+        </view>
+        <text class="lightning-state-hint">版本升级项</text>
+      </view>
+    </view>
+  </view>
+
+  <bottom-nav current="decks"></bottom-nav>
+</view>

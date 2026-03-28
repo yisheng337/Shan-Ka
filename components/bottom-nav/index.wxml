@@ -1,0 +1,15 @@
+<view class="tabbar-shell">
+  <view class="tabbar-card">
+    <block wx:for="{{items}}" wx:key="key">
+      <view
+        class="tabbar-item {{current === item.key ? 'is-active' : ''}}"
+        data-key="{{item.key}}"
+        data-path="{{item.path}}"
+        bindtap="handleSwitch"
+      >
+        <text class="tabbar-icon">{{item.icon}}</text>
+        <text class="tabbar-label">{{item.label}}</text>
+      </view>
+    </block>
+  </view>
+</view>

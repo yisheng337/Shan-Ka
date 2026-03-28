@@ -1,0 +1,138 @@
+<view class="page-shell">
+  <view class="vibe-header">
+    <view class="vibe-title-group">
+      <view class="vibe-deck-tag">{{activeDeckLabel}}</view>
+      <text class="vibe-deck-name">{{activeDeckTitle}}</text>
+    </view>
+
+    <view class="vibe-stats-row">
+      <view class="vibe-stat-capsule">
+        <view class="vibe-stat-meta">
+          <text class="vibe-stat-lab">今日</text>
+          <text class="vibe-stat-copy">本轮累计</text>
+        </view>
+        <text class="vibe-stat-val">{{todayCount}}</text>
+      </view>
+      <view class="vibe-stat-capsule vibe-stat-captured">
+        <view class="vibe-stat-meta">
+          <text class="vibe-stat-lab">捕获</text>
+          <text class="vibe-stat-copy">已熟悉</text>
+        </view>
+        <text class="vibe-stat-val">{{masteredCount}}</text>
+      </view>
+    </view>
+
+    <view class="vibe-progress-hull">
+      <view class="vibe-progress-meta">
+        <text>Wave 进度 {{planCompletedCount}} / {{planTargetCount}}</text>
+        <text>{{progressPercent}}%</text>
+      </view>
+      <view class="vibe-progress-track">
+        <view class="vibe-progress-fill" style="width: {{progressPercent}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="study-shell">
+    <block wx:if="{{!completed}}">
+      <view class="card-stage" bindtouchstart="handleCardTouchStart" bindtouchend="handleCardTouchEnd">
+        <view class="flashcard {{isFlipped ? 'is-flipped' : ''}} {{shouldShake ? 'ani-shake' : ''}}" bindtap="handleFlip">
+          <view class="flashcard-inner">
+            <view class="flashcard-face flashcard-front">
+              <view class="monster-wrap">
+                <view class="monster-bloom"></view>
+                <image wx:if="{{currentWord.monsterAsset}}" class="monster-icon" src="{{currentWord.monsterAsset}}" mode="aspectFit"></image>
+                <text wx:else class="monster-emoji">{{currentWord.monsterEmoji || '🪄'}}</text>
+              </view>
+              <view class="pill">{{currentWord.type || activeDeckLabel}}</view>
+              <text class="flashcard-word">{{currentWord.word}}</text>
+              <text class="flashcard-phonetic">{{currentWord.phonetic}}</text>
+              <text class="flashcard-tip">点击卡片查看释义</text>
+            </view>
+
+            <view class="flashcard-face flashcard-back">
+              <view class="detail-block">
+                <text class="detail-label detail-label-core">核心释义</text>
+                <text class="detail-value detail-value-strong">{{currentWord.meaning}}</text>
+              </view>
+
+              <view class="detail-block" wx:if="{{currentWord.sentence || currentWord.example}}">
+                <text class="detail-label detail-label-scene">应用场景</text>
+                <text class="detail-value">{{currentWord.sentence || currentWord.example}}</text>
+                <text class="detail-value detail-value-translation" wx:if="{{currentWord.translation}}">{{currentWord.translation}}</text>
+              </view>
+
+              <view class="detail-block" wx:if="{{currentWord.mnemonic}}">
+                <text class="detail-label detail-label-memory">助记提示</text>
+                <text class="detail-value">{{currentWord.mnemonic}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="action-dock">
+        <view class="battle-feedback battle-feedback-{{battleFeedbackTone}}">
+          <view class="battle-feedback-kicker">{{battleFeedbackKicker}}</view>
+          <view class="battle-feedback-body">
+            <view class="battle-feedback-title">{{battleFeedbackTitle}}</view>
+            <view class="battle-feedback-text">{{battleFeedbackText}}</view>
+          </view>
+        </view>
+
+        <view class="action-console">
+          <view class="action-row">
+            <button class="action-btn action-muted {{isTransitioning ? 'is-disabled' : ''}}" bindtap="handleUnknown" disabled="{{isTransitioning}}">不认识</button>
+            <button class="action-btn action-primary {{isTransitioning ? 'is-disabled' : ''}}" bindtap="handleKnown" disabled="{{isTransitioning}}">熟悉并捕获</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="done-card">
+        <view class="done-aura"></view>
+        <view class="done-nest">
+          <view class="done-nest-orbit orbit-left"></view>
+          <view class="done-nest-orbit orbit-right"></view>
+          <text class="done-emoji">✓</text>
+        </view>
+        <text class="done-title">捕获完成，怪兽已入巢</text>
+        <text class="done-desc">今天的学习波次已经清空，它们将在明日 4 点陆续复苏，等待你的下一轮试炼。</text>
+
+        <view class="done-rewards">
+          <view class="done-reward-card">
+            <text class="done-reward-label">今日捕获</text>
+            <text class="done-reward-value">{{masteredCount}}</text>
+            <text class="done-reward-copy">本轮成功收入巢穴</text>
+          </view>
+          <view class="done-reward-card">
+            <text class="done-reward-label">明日待复苏</text>
+            <text class="done-reward-value">+{{masteredCount}}</text>
+            <text class="done-reward-copy">明天 4 点陆续苏醒</text>
+          </view>
+        </view>
+
+        <view class="done-summary">
+          <view class="done-summary-line">今日累计：{{todayCount}} 词</view>
+          <view class="done-summary-line">Wave 进度：{{planCompletedCount}} / {{planTargetCount}}</view>
+        </view>
+
+        <button class="restart-btn" bindtap="restartSession">继续额外探索</button>
+        <button class="restart-btn restart-btn-secondary" bindtap="backToHome">返回首页</button>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{showExtraExplorePrompt}}" class="extra-modal-mask" catchtouchmove="hideExtraExplorePrompt">
+    <view class="extra-modal" catchtap="noop">
+      <view class="extra-modal-kicker">今日主线已达成</view>
+      <view class="extra-modal-title">已完成 {{masteredCount}} 个捕获</view>
+      <view class="extra-modal-desc">你可以继续寻找怪兽。每次额外探索都会固定追加 10 个新词，但也会增加未来几天的复习压力。</view>
+      <view class="extra-modal-actions">
+        <view class="extra-modal-btn extra-modal-btn-muted" bindtap="hideExtraExplorePrompt">暂不追加</view>
+        <view class="extra-modal-btn extra-modal-btn-primary" bindtap="confirmExtraExplore">继续寻找怪兽</view>
+      </view>
+    </view>
+  </view>
+</view>

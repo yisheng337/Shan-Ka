@@ -1,0 +1,105 @@
+<view class="dashboard-page">
+  <view wx:if="{{showLaunchToast}}" class="launch-toast-mask">
+    <view class="launch-toast-card">
+      <view class="launch-toast-icon-wrap">
+        <view class="launch-toast-icon-ring"></view>
+        <text class="launch-toast-icon">OK</text>
+      </view>
+      <text class="launch-toast-title">今日计划已开启</text>
+      <text class="launch-toast-subtitle">第一波怪兽已入场</text>
+    </view>
+  </view>
+
+  <view class="top-notice {{showTopNotice ? 'is-visible' : ''}}">
+    <text class="top-notice-icon">OK</text>
+    <text class="top-notice-text">{{noticeMessage}}</text>
+  </view>
+
+  <view class="dashboard-scroll">
+    <view class="dashboard-stack">
+      <view class="page-greeting {{isColdStart ? 'ani-greeting-fade' : ''}}">
+        <text class="page-greeting-title">{{greetingTitle}}</text>
+        <text class="page-greeting-subtitle">{{greetingSubtitle}}</text>
+      </view>
+
+      <view class="hero-card {{isColdStart ? 'ani-fade-up card-seq-1' : ''}}">
+        <view class="hero-header">
+          <view class="hero-copy">
+            <text class="hero-kicker">{{heroDeckLabel}} · 学习控制台</text>
+            <text class="hero-title">今日战局已就绪</text>
+          </view>
+        </view>
+
+        <view class="hero-desc-group">
+          <text class="hero-desc-icon">GO</text>
+          <text class="hero-desc">{{continueHint}}</text>
+        </view>
+
+        <view class="hero-actions">
+          <button class="hero-btn hero-btn-primary" hover-class="btn-hover" bindtap="handleContinue">{{continueLabel}}</button>
+          <button class="hero-btn hero-btn-ghost" hover-class="btn-hover" bindtap="handleOpenDecks">切换题库</button>
+        </view>
+      </view>
+
+      <view class="status-grid {{isColdStart ? 'ani-fade-up card-seq-2' : ''}}">
+        <view class="status-card status-plan" hover-class="btn-hover" bindtap="handlePlan">
+          <text class="status-kicker">当前计划</text>
+          <text class="status-title">{{planDeckLabel}} · {{planSize}} 词</text>
+          <text class="status-desc">每日目标按 Wave 推进，每波 10 个词。</text>
+          <view class="status-action">{{planActionLabel}}</view>
+        </view>
+
+        <view class="status-card status-review" hover-class="btn-hover" bindtap="handleReview">
+          <text class="status-kicker">复习战场</text>
+          <text class="status-value">{{displayReviewDueCount}}</text>
+          <text class="status-desc">今日待清理怪兽</text>
+        </view>
+      </view>
+
+      <view class="heatmap-section {{isColdStart ? 'ani-fade-up card-seq-3' : ''}}">
+        <view class="heatmap-header">
+          <text class="heatmap-title">学习热力图</text>
+          <text class="heatmap-legend">少 · 多</text>
+        </view>
+
+        <view class="heatmap-shell {{isColdStart ? 'is-illuminating' : ''}}">
+          <block wx:for="{{heatmapWeeks}}" wx:for-item="week" wx:for-index="colIdx" wx:key="label">
+            <view class="heatmap-column">
+              <block wx:for="{{week.days}}" wx:for-item="day" wx:for-index="rowIdx" wx:key="date">
+                <view
+                  class="heatmap-cell level-{{day.level}} {{day.isToday ? 'is-today' : ''}} {{day.isPlaceholder ? 'is-placeholder' : ''}} {{isColdStart ? 'cell-illuminate' : ''}}"
+                  style="{{isColdStart ? 'animation-delay: ' + (colIdx * 15 + rowIdx * 15) + 'ms' : ''}}"
+                ></view>
+              </block>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="territory-ambient {{isColdStart ? 'ani-fade-up card-seq-3' : ''}}">
+        <view class="territory-atmosphere">
+          <view class="territory-glow territory-glow-left"></view>
+          <view class="territory-glow territory-glow-right"></view>
+          <view class="territory-grid"></view>
+          <text class="territory-caption">领地雾层稳定，今日战况已被记录。</text>
+          <text class="territory-subcaption">新的怪兽正在休眠，等待下一轮苏醒。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showAppendPrompt}}" class="append-mask" bindtap="closeAppendPrompt">
+    <view class="append-dialog" catchtap="stopAppendPrompt">
+      <text class="append-kicker">今日主线已完成</text>
+      <text class="append-title">已完成 {{completedCount}} 个捕获</text>
+      <text class="append-desc">你可以继续寻找怪兽。每次额外探索都会固定追加 10 个新词，但也会增加未来几天的复习压力。</text>
+
+      <view class="append-actions">
+        <button class="append-btn append-btn-secondary" hover-class="btn-hover" bindtap="closeAppendPrompt">暂不追加</button>
+        <button class="append-btn append-btn-primary" hover-class="btn-hover" bindtap="handleAppendConfirm">继续寻找怪兽</button>
+      </view>
+    </view>
+  </view>
+
+  <bottom-nav current="dashboard"></bottom-nav>
+</view>

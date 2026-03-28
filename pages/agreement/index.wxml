@@ -1,0 +1,29 @@
+<scroll-view class="doc-page" scroll-y="{{true}}">
+  <view class="doc-shell">
+    <view class="doc-hero">
+      <text class="doc-kicker">Agreement</text>
+      <text class="doc-title">用户协议</text>
+      <text class="doc-meta">更新日期：2026 年 3 月 18 日</text>
+    </view>
+
+    <view class="doc-card">
+      <text class="doc-section-title">1. 服务说明</text>
+      <text class="doc-paragraph">本产品用于英语词汇学习、复习推进、怪兽图鉴展示和学习统计。你可以在小程序内选择题库并记录自己的学习进度。</text>
+
+      <text class="doc-section-title">2. 使用规范</text>
+      <text class="doc-paragraph">你在使用过程中应遵守法律法规，不得利用本产品制作、保存或传播违法、侵权、攻击性或侵犯他人隐私的内容。</text>
+
+      <text class="doc-section-title">3. 私人题库内容</text>
+      <text class="doc-paragraph">后续若开放私人题库创建功能，你应保证自行录入的内容具备合法来源，并自行承担相应责任。</text>
+
+      <text class="doc-section-title">4. 数据与同步</text>
+      <text class="doc-paragraph">为保障学习体验，当前版本会保存学习进度、复习状态和统计信息。相关说明请以《隐私政策》页面为准。</text>
+
+      <text class="doc-section-title">5. 服务调整</text>
+      <text class="doc-paragraph">产品可能根据版本升级、审核要求或功能调整，对页面、规则或服务内容进行更新，届时以小程序内最新说明为准。</text>
+
+      <text class="doc-section-title">6. 协议更新</text>
+      <text class="doc-paragraph">当协议内容发生变化时，本页面会同步更新。继续使用本产品，即视为你已阅读并同意更新后的协议内容。</text>
+    </view>
+  </view>
+</scroll-view>

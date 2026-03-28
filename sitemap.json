@@ -1,0 +1,9 @@
+{
+  "desc": "IELTS flashcards sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

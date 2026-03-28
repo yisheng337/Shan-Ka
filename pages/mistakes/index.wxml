@@ -1,0 +1,47 @@
+<view class="mistakes-page">
+  <view class="search-card">
+    <text class="search-kicker">错题怪兽</text>
+    <text class="search-title">这里只收录在复习战场里失败过、但尚未最终收藏的怪兽。</text>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      bindinput="handleInput"
+      placeholder="搜索英文单词或中文释义"
+    />
+  </view>
+
+  <view class="monster-list" wx:if="{{monsters.length}}">
+    <block wx:for="{{monsters}}" wx:key="id">
+      <view class="monster-row">
+        <view class="monster-badge">
+          <image wx:if="{{item.monsterAsset}}" class="monster-badge-img" src="{{item.monsterAsset}}" mode="aspectFit"></image>
+          <text wx:else>{{item.monsterEmoji}}</text>
+        </view>
+        <view class="monster-main">
+          <view class="monster-top">
+            <view class="monster-heading">
+              <text class="monster-word">{{item.word}}</text>
+              <text class="monster-meaning">{{item.meaning}}</text>
+            </view>
+            <view class="monster-side">
+              <text class="monster-level">{{item.displayLevel}}</text>
+              <text class="monster-wrong">错 {{item.wrongCount}} 次</text>
+            </view>
+          </view>
+
+          <view class="monster-meta">
+            <text class="meta-chip meta-chip-status">{{item.statusLabel}}</text>
+            <text class="meta-chip">{{item.monsterRoleLabel}}</text>
+            <text class="meta-chip">{{item.monsterFormLabel}}</text>
+            <text class="meta-chip">{{item.stageLabel}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty-card" wx:else>
+    <text class="empty-title">当前还没有错题怪兽</text>
+    <text class="empty-desc">在复习战场里完成更多对战后，这里会显示最需要优先回收的怪兽名单。</text>
+  </view>
+</view>

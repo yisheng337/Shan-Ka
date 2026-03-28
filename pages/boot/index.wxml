@@ -1,0 +1,7 @@
+<view class="boot-page">
+  <view class="boot-card">
+    <view class="loader"></view>
+    <text class="title">怪兽词卡</text>
+    <text class="desc">{{statusText}}</text>
+  </view>
+</view>

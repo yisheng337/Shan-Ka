@@ -1,0 +1,44 @@
+<view class="debug-page">
+  <view class="debug-header">
+    <text class="debug-tag">DEV ONLY</text>
+    <text class="debug-title">时间调试器</text>
+    <text class="debug-sub">通过写入 DEBUG_TIME_OFFSET 模拟第 N 天的应用状态</text>
+  </view>
+
+  <view class="time-card">
+    <text class="time-label">当前虚拟时间</text>
+    <text class="time-date">{{dateStr}}</text>
+    <text class="time-clock">{{timeStr}}</text>
+    <text class="time-offset">（相对真实时间 +{{offsetDays}} 天）</text>
+  </view>
+
+  <view class="action-group">
+    <text class="group-label">快进时间</text>
+    <view class="btn-row">
+      <button class="dbg-btn dbg-btn-primary" data-days="1" bindtap="handleAdvanceDays">+1 天</button>
+      <button class="dbg-btn dbg-btn-primary" data-days="2" bindtap="handleAdvanceDays">+2 天</button>
+      <button class="dbg-btn dbg-btn-primary" data-days="3" bindtap="handleAdvanceDays">+3 天</button>
+    </view>
+    <view class="btn-row" style="margin-top:16rpx;">
+      <button class="dbg-btn dbg-btn-primary" data-days="5" bindtap="handleAdvanceDays">+5 天</button>
+      <button class="dbg-btn dbg-btn-primary" data-days="7" bindtap="handleAdvanceDays">+7 天</button>
+    </view>
+  </view>
+
+  <view class="action-group">
+    <text class="group-label">回退 / 重置</text>
+    <view class="btn-row">
+      <button class="dbg-btn dbg-btn-warn" bindtap="handleRewindDay">-1 天</button>
+      <button class="dbg-btn dbg-btn-danger" bindtap="handleReset">重置真实时间</button>
+    </view>
+  </view>
+
+  <view class="tip-box">
+    <text class="tip-title">使用说明</text>
+    <text class="tip-text">1. 修改偏移后，回到 Dashboard 或复习战场，状态会自动更新。</text>
+    <text class="tip-text">2. 点击“重置真实时间”后所有偏移消失，恢复正常。</text>
+    <text class="tip-text">3. 此页面仅供开发调试，上线前应从 app.json 中移除路由。</text>
+  </view>
+
+  <button class="back-btn" bindtap="handleGoBack">返回</button>
+</view>

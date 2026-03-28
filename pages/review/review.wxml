@@ -1,0 +1,130 @@
+<view class="review-page">
+  <view class="review-shell" wx:if="{{currentMonster}}">
+    <view class="battle-topbar">
+      <view class="battle-topbar-main">
+        <view class="battle-remain">
+          <text class="battle-remain-icon">👾</text>
+          <text class="battle-remain-label">剩余</text>
+          <text class="battle-remain-value">{{waveRemaining}}</text>
+        </view>
+        <text class="battle-wave-tag">{{waveLabel}}</text>
+      </view>
+
+      <view class="crit-track state-{{critState}}">
+        <view class="crit-bar state-{{critState}}" style="{{critBarStyle}}"></view>
+      </view>
+    </view>
+
+    <view class="monster-stage {{shouldShake ? 'ani-shake' : ''}} {{answerTransitioning ? 'is-answer-transitioning' : ''}}">
+      <view class="battlefield-ambient">
+        <view class="ambient-orbit ambient-orbit-left"></view>
+        <view class="ambient-orbit ambient-orbit-right"></view>
+        <view class="ambient-axis"></view>
+        <view class="ambient-floor-glow"></view>
+      </view>
+
+      <view class="monster-card-wrap {{showFailureOverlay ? 'is-flipped' : ''}} {{isCorrectFeedbackActive ? 'is-confirmed' : ''}} {{answerTransitioning ? 'is-answer-transitioning' : ''}}">
+        <view class="monster-card-face monster-card-front">
+          <view class="monster-card monster-card-lv-{{currentMonster.monster.level}} type-{{currentMonster.monster.type}} {{isCorrectFeedbackActive ? 'is-confirmed' : ''}}">
+            <view class="monster-card-aura lv{{currentMonster.monster.level}}-aura"></view>
+            <view class="monster-card-mist"></view>
+            <view class="monster-card-pattern type-{{currentMonster.monster.type}}"></view>
+            <view class="monster-card-sheen"></view>
+
+            <view class="monster-card-content">
+              <image wx:if="{{currentMonster.monsterAsset}}" class="monster-icon" src="{{currentMonster.monsterAsset}}" mode="aspectFit"></image>
+              <text wx:else class="monster-emoji">{{currentMonster.monsterEmoji || '👾'}}</text>
+              <view class="stage-pill">
+                <text class="stage-pill-label">{{currentMonster.displayLevel}} 试炼</text>
+              </view>
+              <text class="flashcard-word">{{currentMonster.word}}</text>
+              <text class="flashcard-phonetic">{{currentMonster.phonetic}}</text>
+
+              <view class="monster-flags" wx:if="{{currentMonster.repeatToday}}">
+                <view class="monster-flag">
+                  <text class="monster-flag-label">补救阶段</text>
+                </view>
+              </view>
+
+              <view class="hint-panel" wx:if="{{revealMeaning}}">
+                <text class="hint-value">{{currentMonster.meaning}}</text>
+                <text class="hint-penalty">已使用提示，本题无法触发暴击</text>
+              </view>
+
+              <text class="hint-trigger" bindtap="handleReveal" wx:if="{{!revealMeaning}}">点击查看提示</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="monster-card-face monster-card-back">
+          <view class="monster-card monster-card-backsheet">
+            <view class="failure-context">
+              <view class="failure-word-row">
+                <text class="failure-word">{{currentMonster.word}}</text>
+                <text class="failure-pos-inline">{{failurePosTag}}</text>
+              </view>
+              <text class="failure-phonetic">{{currentMonster.phonetic}}</text>
+            </view>
+
+            <view class="failure-divider"></view>
+
+            <view class="failure-study-stack">
+              <view class="failure-study-block">
+                <text class="failure-study-label label-core">核心释义</text>
+                <text class="failure-study-value">{{failureMeaning}}</text>
+              </view>
+
+              <view class="failure-study-block" wx:if="{{currentMonster.example}}">
+                <text class="failure-study-label label-example">例句</text>
+                <text class="failure-study-value is-example">{{currentMonster.example}}</text>
+              </view>
+
+              <view class="failure-study-block" wx:if="{{currentMonster.mnemonic}}">
+                <text class="failure-study-label label-memory">助记提示</text>
+                <text class="failure-study-value">{{currentMonster.mnemonic}}</text>
+              </view>
+
+              <view class="failure-study-block" wx:if="{{!currentMonster.mnemonic && currentMonster.collocation}}">
+                <text class="failure-study-label label-memory">助记提示</text>
+                <text class="failure-study-value">{{currentMonster.collocation}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="options-dock {{answerTransitioning ? 'is-answer-transitioning' : ''}}">
+      <view class="options-console {{showFailureOverlay ? 'is-failure' : ''}} {{isCorrectFeedbackActive ? 'is-resolving' : ''}}">
+        <block wx:if="{{showFailureOverlay}}">
+          <button class="failure-next-btn" bindtap="handleFailureAdvance">
+            <view class="failure-next-copy">
+              <text class="failure-next-label">重整旗鼓</text>
+            </view>
+            <text class="failure-next-icon">></text>
+          </button>
+        </block>
+
+        <view class="options-grid {{showFailureOverlay ? 'is-disabled' : ''}}" wx:else>
+          <block wx:for="{{options}}" wx:key="optionKey">
+            <button
+              class="option-btn {{selectedOptionKey === item.optionKey ? 'is-selected tone-' + answerFlashTone : ''}} {{isCorrectFeedbackActive && selectedOptionKey !== item.optionKey ? 'is-dimmed' : ''}}"
+              data-correct="{{item.correct}}"
+              data-option-key="{{item.optionKey}}"
+              bindtap="handleOptionTap"
+              disabled="{{locked}}"
+            >
+              {{item.meaning}}
+            </button>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-title">当前战场已清空</text>
+    <text class="empty-desc">今天没有到期怪兽需要处理。你可以先返回首页，再决定下一步去哪里。</text>
+    <button class="empty-btn" bindtap="handleGoDashboard">返回首页</button>
+  </view>
+</view>

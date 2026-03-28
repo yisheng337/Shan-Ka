@@ -1,0 +1,79 @@
+<view class="stats-page">
+  <scroll-view class="stats-scroll" scroll-y="{{true}}" enhanced="{{true}}" bounces="{{false}}">
+    <view class="hero-card">
+      <text class="hero-kicker">学习统计 · {{currentDeckTitle}}</text>
+      <text class="hero-title">掌握进度总览</text>
+      <text class="hero-desc">先看今天的学习战报，再看当前怪兽池状态，最后查看各题库推进情况。</text>
+    </view>
+
+    <view class="summary-legend">
+      <view class="summary-legend-chip summary-legend-chip-left">今日状态</view>
+      <view class="summary-legend-chip summary-legend-chip-right">怪兽状态</view>
+    </view>
+
+    <view class="summary-grid">
+      <view class="summary-card summary-card-primary summary-card-today">
+        <view class="summary-head">
+          <text class="summary-label">今日触词数</text>
+        </view>
+        <text class="summary-value">{{todayCount}}</text>
+        <text class="summary-note">按今天真正点“认识”的数量统计</text>
+      </view>
+
+      <view class="summary-card summary-card-mastered summary-card-clickable" bindtap="handleOpenCodex">
+        <view class="summary-head">
+          <text class="summary-label">怪兽总数</text>
+        </view>
+        <text class="summary-value">{{masteredCount}}</text>
+        <text class="summary-note">已进入怪兽体系的总量，点击查看图鉴</text>
+      </view>
+
+      <view class="summary-card summary-card-primary summary-card-mistake summary-card-clickable" bindtap="handleOpenMistakes">
+        <view class="summary-head">
+          <text class="summary-label">当前错题怪兽</text>
+        </view>
+        <text class="summary-value">{{mistakeCount}}</text>
+        <text class="summary-note">仍需重新征服的怪兽，点击查看</text>
+      </view>
+
+      <view class="summary-card summary-card-hatching">
+        <view class="summary-head">
+          <text class="summary-label">孵化中的怪兽</text>
+        </view>
+        <text class="summary-value">{{hatchingCount}}</text>
+        <text class="summary-note">今天新捕获，明天 4 点复苏</text>
+      </view>
+
+      <view class="summary-card summary-card-streak">
+        <view class="summary-head">
+          <text class="summary-label">连续学习天数</text>
+        </view>
+        <text class="summary-value">{{streak}}</text>
+        <text class="summary-note">今日错误次数 {{todayWrongCount}}</text>
+      </view>
+
+      <view class="summary-card summary-card-training">
+        <view class="summary-head">
+          <text class="summary-label">训练中的怪兽</text>
+        </view>
+        <text class="summary-value">{{trainingCount}}</text>
+        <text class="summary-note">已进入 Day 2 / 3 / 5 / 7 进化链</text>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">题库推进</text>
+      <block wx:for="{{deckStats}}" wx:key="id">
+        <view class="deck-row">
+          <view class="deck-copy">
+            <text class="deck-name">{{item.title}}</text>
+            <text class="deck-sub">{{item.masteredCount}} / {{item.cardCount}} 已进入图鉴档案</text>
+          </view>
+          <text class="deck-progress">{{item.progressPercent}}%</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <bottom-nav current="stats"></bottom-nav>
+</view>

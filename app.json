@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/boot/index",
+    "pages/invite/index",
+    "pages/dashboard/dashboard",
+    "pages/home/home",
+    "pages/stats/stats",
+    "pages/settings/settings",
+    "pages/privacy/index",
+    "pages/agreement/index",
+    "pages/index/index",
+    "pages/create-deck/create-deck",
+    "pages/study-plan/index",
+    "pages/review/review",
+    "pages/mistakes/index",
+    "pages/codex/codex",
+    "pages/debug/debug"
+  ],
+  "window": {
+    "navigationBarTitleText": "单词怪兽",
+    "navigationBarBackgroundColor": "#f6fbff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eef6fb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#95a2b7",
+    "selectedColor": "#2b2eff",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/home/home",
+        "text": "题库"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

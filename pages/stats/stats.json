@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "统计",
+  "usingComponents": {
+    "bottom-nav": "/components/bottom-nav/index"
+  },
+  "disableScroll": true
+}

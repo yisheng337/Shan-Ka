@@ -1,0 +1,151 @@
+.settings-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7f8fb 0%, #eef2f8 100%);
+}
+
+.settings-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.hero-card,
+.info-card {
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(26, 34, 56, 0.06);
+  box-shadow: 0 16rpx 34rpx rgba(26, 34, 56, 0.06);
+}
+
+.hero-card {
+  padding: 30rpx;
+}
+
+.hero-kicker {
+  display: block;
+  color: #2b2eff;
+  font-size: 18rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+}
+
+.hero-title {
+  display: block;
+  margin-top: 10rpx;
+  color: #1a2238;
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.hero-desc,
+.entry-desc {
+  display: block;
+  margin-top: 14rpx;
+  color: #6b7891;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.info-card {
+  margin-top: 20rpx;
+  padding: 26rpx;
+}
+
+.info-title {
+  display: block;
+  color: #1a2238;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid rgba(26, 34, 56, 0.06);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 22rpx;
+  color: #6b7891;
+}
+
+.info-value {
+  max-width: 58%;
+  font-size: 22rpx;
+  color: #1a2238;
+  font-weight: 700;
+  text-align: right;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid rgba(26, 34, 56, 0.06);
+}
+
+.entry-row:last-child {
+  border-bottom: none;
+  padding-bottom: 4rpx;
+}
+
+.entry-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.entry-title {
+  display: block;
+  color: #1a2238;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.entry-desc {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+}
+
+.entry-arrow {
+  flex-shrink: 0;
+  color: #8a96ad;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.dev-card {
+  margin-top: 20rpx;
+  margin-bottom: 32rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(26, 34, 56, 0.06);
+  box-shadow: 0 12rpx 28rpx rgba(26, 34, 56, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dev-label {
+  color: #1a2238;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.dev-hint {
+  color: #7b8aa2;
+  font-size: 20rpx;
+}

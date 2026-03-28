@@ -1,0 +1,53 @@
+.boot-page {
+  min-height: 100vh;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f6fbff 0%, #edf3ff 100%);
+}
+
+.boot-card {
+  width: 100%;
+  border-radius: 32rpx;
+  padding: 58rpx 36rpx;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(26, 34, 56, 0.06);
+  box-shadow: 0 18rpx 36rpx rgba(26, 34, 56, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(43, 46, 255, 0.16);
+  border-top-color: #2b2eff;
+  animation: spin 0.7s linear infinite;
+}
+
+.title {
+  margin-top: 24rpx;
+  color: #1a2238;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.desc {
+  margin-top: 14rpx;
+  color: #6b7891;
+  font-size: 24rpx;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
